@@ -1,0 +1,49 @@
+{
+  "evento": {
+    "nome": "Retiro de Carnaval 2026",
+    "tema": "O meu sopro como fogo vos consumirá",
+    "local": "Torres, RS",
+    "datas": {
+      "dia1": "14/02/2026 - Sábado",
+      "dia2": "15/02/2026 - Domingo",
+      "dia3": "16/02/2026 - Segunda",
+      "dia4": "17/02/2026 - Terça"
+    }
+  },
+  "dias": {
+    "dia1": {
+      "liberado": false,
+      "titulo": "DIA 1 — ABERTURA E PREGAÇÕES",
+      "subtitulo": "Sábado, 14 de fevereiro",
+      "textoBotao": "EM BREVE",
+      "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
+    },
+    "dia2": {
+      "liberado": true,
+      "titulo": "DIA 2 — ADORAÇÃO E COMUNIDADE",
+      "subtitulo": "Domingo, 15 de fevereiro",
+      "textoBotao": "LIBERA AMANHÃ",
+      "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
+    },
+    "dia3": {
+      "liberado": true,
+      "titulo": "DIA 3 — CURA E LIBERTAÇÃO",
+      "subtitulo": "Segunda, 16 de fevereiro",
+      "textoBotao": "EM BREVE",
+      "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
+    },
+    "dia4": {
+      "liberado": true,
+      "titulo": "DIA 4 — ENVIO E CELEBRAÇÃO",
+      "subtitulo": "Terça, 17 de fevereiro",
+      "textoBotao": "EM BREVE",
+      "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
+    }
+  },
+  "metadata": {
+    "ultimaAtualizacao": "2026-02-05T18:28:59.049Z",
+    "totalFotos": 0,
+    "instagram": "@missaomaranata",
+    "urlSite": "fotos.retirodecarnaval.rs"
+  }
+}

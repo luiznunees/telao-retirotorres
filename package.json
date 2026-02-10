@@ -1,21 +1,37 @@
 {
   "name": "retiro-fotos-2026",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "liberar:dia1": "node scripts/liberar-dia.js dia1",
+    "liberar:dia2": "node scripts/liberar-dia.js dia2",
+    "liberar:dia3": "node scripts/liberar-dia.js dia3",
+    "liberar:dia4": "node scripts/liberar-dia.js dia4",
+    "gerenciar": "node scripts/gerenciar.js",
+    "importar:dia1": "node scripts/importar-fotos.js dia1 links.txt",
+    "importar:dia2": "node scripts/importar-fotos.js dia2 links.txt",
+    "importar:dia3": "node scripts/importar-fotos.js dia3 links.txt",
+    "importar:dia4": "node scripts/importar-fotos.js dia4 links.txt"
   },
   "dependencies": {
+    "lucide-react": "^0.563.0",
     "next": "16.1.6",
+    "prompts": "^2.4.2",
+    "puppeteer": "^24.37.1",
+    "qrcode.react": "^4.2.0",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/prompts": "^2.4.9",
+    "@types/qrcode.react": "^1.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

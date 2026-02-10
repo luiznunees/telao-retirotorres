@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔥 Retiro de Carnaval 2026 - Sistema de Fotos
 
-## Getting Started
+Sistema web linktree-style para exibição e download de fotos do Retiro de Carnaval 2026 da Missão Maranata.
 
-First, run the development server:
+**Características:**
+- 📅 **Liberação Progressiva:** Dias são liberados conforme o evento acontece.
+- 📱 **Mobile First:** Design otimizado para acesso celular no evento.
+- 📺 **Modo Telão:** Página especial com QR Code e Slideshow.
+- 🚀 **Alta Performance:** Next.js + Tailwind CSS, rodando no Vercel (Edge).
+- 📂 **Google Drive:** Fotos hospedadas no Drive, site exibe apenas os links.
 
+---
+
+## 🚀 Como Rodar Localmente
+
+1. **Instalar dependências:**
+   ```bash
+   npm install
+   ```
+
+2. **Iniciar servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+   Acesse: [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 📅 Como Liberar um Dia
+
+O sistema controla a liberação dos dias através do arquivo `data/status.json`. Você pode liberar usando um comando simples:
+
+### **Opção 1: Apenas liberar (usa link padrão)**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run liberar:dia1
+# ou
+npm run liberar:dia2
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### **Opção 2: Liberar e atualizar o link da pasta do Drive**
+```bash
+node scripts/liberar-dia.js dia1 https://drive.google.com/drive/folders/SEU_LINK_AQUI
+```
+*Isso atualiza automaticamente o status.json e fotos.json.*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### **Após liberar:**
+O script vai te lembrar, mas você precisa subir a mudança para o GitHub para que o Vercel atualize o site:
+```bash
+git add .
+git commit -m "Liberando dia 1"
+git push
+```
+🚀 O site será atualizado em ~30 segundos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🎨 Design System (Tema Fogo)
 
-To learn more about Next.js, take a look at the following resources:
+Cores configuradas no `tailwind.config.ts` / `globals.css`:
+- 🔥 **Laranja:** `#FF6B35` (Principal)
+- 🔴 **Vermelho:** `#D32F2F` (Degradês)
+- 🟡 **Amarelo:** `#FFC107` (Detalhes)
+- ⚫ **Fundo:** `#0A0A0A` → `#1A0E2E` (Gradiente noturno)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔗 Configuração do Google Drive
 
-## Deploy on Vercel
+1. Crie uma pasta no Google Drive para cada dia (ex: "Retiro - Dia 1").
+2. Clique com botão direito na pasta > **Compartilhar**.
+3. Em "Acesso geral", mude para **"Qualquer pessoa com o link"**.
+4. Copie o link da pasta e use no comando de liberação.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### **Para adicionar fotos individuais na Galeria:**
+Edite o arquivo `data/fotos.json`.
+Para conseguir o link direto da imagem (`lh3.googleusercontent.com...`):
+1. Use um gerador de link direto do Drive.
+2. Ou use links públicos de visualização.
+*Dica: O site suporta qualquer URL de imagem, mas links diretos do Google carregam mais rápido.*
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 📦 Deploy no Vercel
+
+1. Instale a Vercel CLI: `npm i -g vercel`
+2. Login: `vercel login`
+3. Deploy: `vercel`
+4. Na produção, basta dar `git push` que o Vercel atualiza automático.
+
+---
+
+## 📺 Modo Telão
+
+Acesse `/telao` para exibir no projetor/LED.
+- Gera QR Code automaticamente para a URL do site.
+- Mostra slideshow das fotos liberadas.
+- Design de alto contraste.
+
+---
+
+**Desenvolvido para Missão Maranata - Retiro 2026** 🔥
