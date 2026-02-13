@@ -1,4 +1,4 @@
-import { kv } from '@vercel/kv';
+import { createClient } from '@vercel/kv';
 import fs from 'fs';
 import path from 'path';
 import { StatusData, FotosData } from '@/app/types';
@@ -9,10 +9,18 @@ const FOTOS_PATH = path.join(process.cwd(), 'data/fotos.json');
 const KV_STATUS_KEY = 'retiro_2026_status';
 const KV_FOTOS_KEY = 'retiro_2026_fotos';
 
-// For local development, we might not have KV variables.
-// In that case, we fall back to local JSON files.
-// Support both Vercel KV and Upstash integration naming
-const isKvConfigured = !!(process.env.KV_URL || process.env.UPSTASH_REDIS_REST_URL);
+// Support both Vercel KV, Upstash integration, and the user's custom 'STORAGE_' prefix
+const kv = createClient({
+    url: process.env.STORAGE_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.STORAGE_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+});
+
+const isKvConfigured = !!(
+    process.env.STORAGE_KV_REST_API_URL ||
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_URL
+);
 
 export async function getStatusData(): Promise<StatusData> {
     if (isKvConfigured) {
@@ -42,7 +50,6 @@ export async function saveStatusData(data: StatusData): Promise<void> {
         await kv.set(KV_STATUS_KEY, data);
     } else {
         // Only write to FS if NOT in production (or if KV not configured)
-        // If in production and no KV, this might fail with EROFS, which is expected if KV is missing.
         fs.writeFileSync(STATUS_PATH, JSON.stringify(data, null, 2));
     }
 }
