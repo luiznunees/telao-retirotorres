@@ -1,4 +1,6 @@
 import { getAdminData } from '@/app/actions/admin';
+import { isAuthenticated } from '@/app/actions/auth';
+import { redirect } from 'next/navigation';
 import AdminUI from './AdminUI';
 import { Shield } from 'lucide-react';
 
@@ -7,6 +9,11 @@ export const metadata = {
 };
 
 export default async function AdminPage() {
+    const auth = await isAuthenticated();
+    if (!auth) {
+        redirect('/login');
+    }
+
     const { status, fotos } = await getAdminData();
 
     return (

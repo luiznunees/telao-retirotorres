@@ -12,10 +12,10 @@
   },
   "dias": {
     "dia1": {
-      "liberado": false,
+      "liberado": true,
       "titulo": "DIA 1 — ABERTURA E PREGAÇÕES",
       "subtitulo": "Sábado, 14 de fevereiro",
-      "textoBotao": "EM BREVE",
+      "textoBotao": "FOTOS DISPONÍVEIS 🔥",
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia2": {
@@ -33,7 +33,7 @@
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia4": {
-      "liberado": true,
+      "liberado": false,
       "titulo": "DIA 4 — ENVIO E CELEBRAÇÃO",
       "subtitulo": "Terça, 17 de fevereiro",
       "textoBotao": "EM BREVE",
@@ -41,7 +41,7 @@
     }
   },
   "metadata": {
-    "ultimaAtualizacao": "2026-02-13T00:23:38.082Z",
+    "ultimaAtualizacao": "2026-02-13T00:28:35.329Z",
     "totalFotos": 0,
     "instagram": "@retirodecarnaval.rs",
     "urlSite": "fotos.retirodecarnaval.rs"
