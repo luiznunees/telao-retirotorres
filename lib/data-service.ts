@@ -11,7 +11,8 @@ const KV_FOTOS_KEY = 'retiro_2026_fotos';
 
 // For local development, we might not have KV variables.
 // In that case, we fall back to local JSON files.
-const isKvConfigured = !!process.env.KV_URL;
+// Support both Vercel KV and Upstash integration naming
+const isKvConfigured = !!(process.env.KV_URL || process.env.UPSTASH_REDIS_REST_URL);
 
 export async function getStatusData(): Promise<StatusData> {
     if (isKvConfigured) {
