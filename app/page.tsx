@@ -2,7 +2,7 @@ import Image from 'next/image';
 import statusData from '@/data/status.json';
 import DayButton from '@/components/DayButton';
 import { StatusData } from '@/app/types';
-import { Camera, Instagram, MapPin } from 'lucide-react';
+import { Camera, Instagram, MapPin, Shield } from 'lucide-react';
 
 export default function Home() {
   const { evento, dias, metadata } = statusData as StatusData;
@@ -74,8 +74,12 @@ export default function Home() {
           </a>
         </div>
 
-        <footer className="text-center text-[10px] text-white/20 pt-8">
+        <footer className="text-center text-[10px] text-white/20 pt-8 flex flex-col items-center gap-2">
           <p>Desenvolvido para {evento.nome}</p>
+          <a href="/admin" className="opacity-50 hover:opacity-100 transition-opacity flex items-center gap-1">
+            <Shield size={8} />
+            Acesso Restrito
+          </a>
         </footer>
 
       </div>

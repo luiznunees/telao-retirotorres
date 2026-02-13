@@ -57,7 +57,7 @@ export default function DayPage({ dayId }: DayPageProps) {
                     <p>© 2026 Missão Maranata</p>
                     <div className="flex gap-4">
                         <span>📷 Fotos: Equipe de Comunicação</span>
-                        <span>📱 @missaomaranata</span>
+                        <span>📱 @retirodecarnaval.rs</span>
                     </div>
                 </footer>
 

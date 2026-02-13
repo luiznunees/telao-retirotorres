@@ -19,14 +19,14 @@
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia2": {
-      "liberado": true,
+      "liberado": false,
       "titulo": "DIA 2 — ADORAÇÃO E COMUNIDADE",
       "subtitulo": "Domingo, 15 de fevereiro",
-      "textoBotao": "LIBERA AMANHÃ",
+      "textoBotao": "EM BREVE",
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia3": {
-      "liberado": true,
+      "liberado": false,
       "titulo": "DIA 3 — CURA E LIBERTAÇÃO",
       "subtitulo": "Segunda, 16 de fevereiro",
       "textoBotao": "EM BREVE",
@@ -41,9 +41,9 @@
     }
   },
   "metadata": {
-    "ultimaAtualizacao": "2026-02-05T18:28:59.049Z",
+    "ultimaAtualizacao": "2026-02-13T00:23:38.082Z",
     "totalFotos": 0,
-    "instagram": "@missaomaranata",
+    "instagram": "@retirodecarnaval.rs",
     "urlSite": "fotos.retirodecarnaval.rs"
   }
 }
