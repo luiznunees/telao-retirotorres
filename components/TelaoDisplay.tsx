@@ -2,17 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import QRCodeDisplay from '@/components/QRCodeDisplay';
-import statusData from '@/data/status.json';
-import fotosData from '@/data/fotos.json';
 import { StatusData, FotosData, Foto } from '@/app/types';
 
 interface TelaoDisplayProps {
+    statusData: StatusData;
+    fotosData: FotosData;
     specificDay?: string; // Optional: If provided, only shows photos from this day
 }
 
-export default function TelaoDisplay({ specificDay }: TelaoDisplayProps) {
-    const { evento, metadata } = statusData as StatusData;
-    const fotosByDay = fotosData as FotosData;
+export default function TelaoDisplay({ statusData, fotosData, specificDay }: TelaoDisplayProps) {
+    const { evento, metadata } = statusData;
+    const fotosByDay = fotosData;
     const [currentSlide, setCurrentSlide] = useState(0);
     const [allPhotos, setAllPhotos] = useState<Foto[]>([]);
 
@@ -31,15 +31,15 @@ export default function TelaoDisplay({ specificDay }: TelaoDisplayProps) {
                 (key) => (statusData.dias as any)[key].liberado
             );
             releasedDays.forEach((day) => {
-                photos.push(...fotosByDay[day].fotos);
+                if (fotosByDay[day] && fotosByDay[day].fotos) {
+                    photos.push(...fotosByDay[day].fotos);
+                }
             });
         }
 
-        // Shuffle filter or just sorting? Usually sequential is fine for specific day, 
-        // but for "all" maybe we want mixed? For now, we stick to sequential day order.
         setAllPhotos(photos);
         setCurrentSlide(0); // Reset slide on change
-    }, [specificDay]);
+    }, [specificDay, statusData, fotosData]);
 
     // Slideshow
     useEffect(() => {
@@ -67,7 +67,7 @@ export default function TelaoDisplay({ specificDay }: TelaoDisplayProps) {
                 <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-tr from-fogo-laranja to-fogo-vermelho shadow-[0_0_40px_rgba(255,107,53,0.5)] mb-2 animate-pulse">
                     <span className="text-4xl">🔥</span>
                 </div>
-                <h1 className="font-display text-5xl font-extrabold uppercase tracking-wide">
+                <h1 className="font-display text-5xl font-extrabold uppercase tracking-wide text-white">
                     {evento.nome}
                 </h1>
                 <p className="text-2xl text-white/70 font-serif italic">"{evento.tema}"</p>
@@ -90,7 +90,7 @@ export default function TelaoDisplay({ specificDay }: TelaoDisplayProps) {
                         <QRCodeDisplay url={siteUrl} size={350} />
                     </div>
 
-                    <p className="text-2xl font-bold tracking-widest bg-white/10 px-6 py-2 rounded-lg">
+                    <p className="text-2xl font-bold tracking-widest bg-white/10 px-6 py-2 rounded-lg text-white">
                         {metadata.urlSite}{specificDay ? `/${specificDay.replace('dia', 'dia-')}` : ''}
                     </p>
                 </div>

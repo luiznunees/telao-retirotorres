@@ -1,16 +1,18 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowLeft, Download, Share2 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Gallery from '@/components/Gallery';
-import statusData from '@/data/status.json';
-import fotosData from '@/data/fotos.json';
+import { getStatusData, getFotosData } from '@/lib/data-service';
 import { StatusData, FotosData } from '@/app/types';
 
 interface DayPageProps {
     dayId: string; // "dia1", "dia2", etc.
 }
 
-export default function DayPage({ dayId }: DayPageProps) {
+export default async function DayPage({ dayId }: DayPageProps) {
+    const statusData = await getStatusData();
+    const fotosData = await getFotosData();
+
     const status = (statusData as StatusData).dias[dayId];
     const fotos = (fotosData as FotosData)[dayId];
 
@@ -28,13 +30,13 @@ export default function DayPage({ dayId }: DayPageProps) {
                     <div className="space-y-4">
                         <Link
                             href="/"
-                            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors text-white"
                         >
                             <ArrowLeft size={16} />
                             Voltar para o início
                         </Link>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1 text-white">
                             <h1 className="font-display text-3xl font-bold uppercase tracking-wide md:text-4xl text-fogo-laranja">
                                 {status.titulo}
                             </h1>

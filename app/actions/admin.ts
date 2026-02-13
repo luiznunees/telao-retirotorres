@@ -1,21 +1,17 @@
 'use server'
 
-import fs from 'fs';
-import path from 'path';
 import { revalidatePath } from 'next/cache';
-
-const STATUS_PATH = path.join(process.cwd(), 'data/status.json');
-const FOTOS_PATH = path.join(process.cwd(), 'data/fotos.json');
+import { getStatusData, saveStatusData, getFotosData, saveFotosData } from '@/lib/data-service';
 
 export async function getAdminData() {
-    const status = JSON.parse(fs.readFileSync(STATUS_PATH, 'utf8'));
-    const fotos = JSON.parse(fs.readFileSync(FOTOS_PATH, 'utf8'));
+    const status = await getStatusData();
+    const fotos = await getFotosData();
     return { status, fotos };
 }
 
 export async function toggleDayStatus(dia: string, liberado: boolean) {
     try {
-        const status = JSON.parse(fs.readFileSync(STATUS_PATH, 'utf8'));
+        const status = await getStatusData();
         if (status.dias[dia]) {
             status.dias[dia].liberado = liberado;
 
@@ -26,8 +22,8 @@ export async function toggleDayStatus(dia: string, liberado: boolean) {
                 status.dias[dia].textoBotao = status.dias[dia].textoLiberado || "FOTOS DISPONÍVEIS 🔥";
             }
 
-            status.metadata.ultimaAtualizacao = new Date().toISOString();
-            fs.writeFileSync(STATUS_PATH, JSON.stringify(status, null, 2));
+            await saveStatusData(status);
+
             revalidatePath('/');
             revalidatePath('/admin');
             revalidatePath('/telao');
@@ -42,7 +38,7 @@ export async function toggleDayStatus(dia: string, liberado: boolean) {
 
 export async function importPhotosAction(dia: string, linksContent: string) {
     try {
-        const fotosData = JSON.parse(fs.readFileSync(FOTOS_PATH, 'utf8'));
+        const fotosData = await getFotosData();
 
         const idRegex = /[-\w]{25,}/g;
         const ids = Array.from(new Set(linksContent.match(idRegex) || []));
@@ -60,7 +56,7 @@ export async function importPhotosAction(dia: string, linksContent: string) {
         }));
 
         fotosData[dia].fotos = novasFotos;
-        fs.writeFileSync(FOTOS_PATH, JSON.stringify(fotosData, null, 2));
+        await saveFotosData(fotosData);
 
         revalidatePath('/');
         revalidatePath('/admin');
@@ -74,10 +70,10 @@ export async function importPhotosAction(dia: string, linksContent: string) {
 
 export async function updateFolderLink(dia: string, link: string) {
     try {
-        const fotosData = JSON.parse(fs.readFileSync(FOTOS_PATH, 'utf8'));
+        const fotosData = await getFotosData();
         if (fotosData[dia]) {
             fotosData[dia].pasta = link;
-            fs.writeFileSync(FOTOS_PATH, JSON.stringify(fotosData, null, 2));
+            await saveFotosData(fotosData);
             return { success: true };
         }
         return { success: false, error: 'Dia não encontrado' };
@@ -85,12 +81,13 @@ export async function updateFolderLink(dia: string, link: string) {
         return { success: false, error: error.message };
     }
 }
+
 export async function updateSiteUrl(url: string) {
     try {
-        const status = JSON.parse(fs.readFileSync(STATUS_PATH, 'utf8'));
+        const status = await getStatusData();
         status.metadata.urlSite = url.replace('https://', '').replace('http://', '');
-        status.metadata.ultimaAtualizacao = new Date().toISOString();
-        fs.writeFileSync(STATUS_PATH, JSON.stringify(status, null, 2));
+        await saveStatusData(status);
+
         revalidatePath('/');
         revalidatePath('/admin');
         revalidatePath('/telao');

@@ -1,10 +1,11 @@
 import Image from 'next/image';
-import statusData from '@/data/status.json';
 import DayButton from '@/components/DayButton';
 import { StatusData } from '@/app/types';
 import { Camera, Instagram, MapPin, Shield } from 'lucide-react';
+import { getStatusData } from '@/lib/data-service';
 
-export default function Home() {
+export default async function Home() {
+  const statusData = await getStatusData();
   const { evento, dias, metadata } = statusData as StatusData;
 
   return (
@@ -17,7 +18,7 @@ export default function Home() {
         <header className="flex flex-col items-center text-center space-y-4">
           <div className="relative h-24 w-24 mb-2 overflow-hidden rounded-full border-2 border-fogo-laranja/50 shadow-[0_0_30px_rgba(255,107,53,0.3)]">
             <div className="absolute inset-0 bg-gradient-to-tr from-fogo-laranja to-fogo-vermelho flex items-center justify-center">
-              <span className="text-4xl">🔥</span>
+              <span className="text-4xl text-white">🔥</span>
             </div>
           </div>
 

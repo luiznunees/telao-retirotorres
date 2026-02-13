@@ -19,10 +19,10 @@
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia2": {
-      "liberado": false,
+      "liberado": true,
       "titulo": "DIA 2 — ADORAÇÃO E COMUNIDADE",
       "subtitulo": "Domingo, 15 de fevereiro",
-      "textoBotao": "EM BREVE",
+      "textoBotao": "FOTOS DISPONÍVEIS 🔥",
       "textoLiberado": "FOTOS DISPONÍVEIS 🔥"
     },
     "dia3": {
@@ -41,7 +41,7 @@
     }
   },
   "metadata": {
-    "ultimaAtualizacao": "2026-02-13T00:28:35.329Z",
+    "ultimaAtualizacao": "2026-02-13T02:01:11.402Z",
     "totalFotos": 0,
     "instagram": "@retirodecarnaval.rs",
     "urlSite": "fotos.retirodecarnaval.rs"

@@ -1,4 +1,5 @@
 import TelaoDisplay from '@/components/TelaoDisplay';
+import { getStatusData, getFotosData } from '@/lib/data-service';
 
 export function generateStaticParams() {
     return [
@@ -15,5 +16,8 @@ export default async function TelaoDiaPage({
     params: Promise<{ day: string }>;
 }) {
     const { day } = await params;
-    return <TelaoDisplay specificDay={day} />;
+    const statusData = await getStatusData();
+    const fotosData = await getFotosData();
+
+    return <TelaoDisplay statusData={statusData} fotosData={fotosData} specificDay={day} />;
 }
